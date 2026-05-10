@@ -1,0 +1,22 @@
+/* 
+   PRECISE MAP OVERRIDE
+   This targets ONLY the 'Embedded Content' iframe if it contains our map ID.
+   This ensures other tool outputs (like charts) are not affected.
+*/
+
+iframe[title="Embedded Content"][srcdoc*="google-map-component"] {
+    width: 500px !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 24px !important;
+    display: block !important;
+    margin: 10px 0 !important;
+}
+
+/* Fix for Open WebUI chat bubble alignment */
+.message-content {
+    display: flex !important;
+    flex-direction: column !important;
+}
