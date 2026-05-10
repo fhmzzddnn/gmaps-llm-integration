@@ -1,5 +1,20 @@
+## Assumption Made
+- this project will only be deployed locally. therefore: 
+  - limit is only applied globally 
+  - default set to 50 only to avoid the monthly limit for free tier
+  - each deployment will have their own API key
 
-## 🛠 Prerequisites
+
+- integration is only made with Google Maps API. therefore, the functionality is only tested to be reliable for:
+    - specific place name search
+    - nearby search of a point of interest
+    - direction from point A to point B
+  
+  if user had a typo, reliability will go down because the LLM won't do any web search to look for the correct name. 
+  
+- device location reliability dependant on Open WebUI location handling, hence using keyword like `find food near me` may result in inaccurate location result
+
+## Prerequisites
 1.  **Docker & Docker Compose** installed.
 2.  **Ollama** installed and running on the host machine.
 3.  **Google Cloud API Key** with the following APIs enabled:
@@ -7,7 +22,7 @@
     *   Places API (New)
     *   Directions API
 
----
+
 
 ## Initial Setup
 
@@ -32,7 +47,7 @@ docker compose up -d
 ```
 Access the interface at: `http://localhost:3000`
 
----
+
 
 ##  Tool Installation
 
@@ -48,4 +63,3 @@ Access the interface at: `http://localhost:3000`
 *   **Single Location**: "Show me a map of the Eiffel Tower."
 *   **Nearby Search**: "Find some good pizza places in Tokyo."
 *   **Directions**: "How do I get from London to Manchester?" (Click the provided link to open in a new tab if you are on Firefox).
-
